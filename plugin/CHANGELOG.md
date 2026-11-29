@@ -21,19 +21,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   selection, user-defined op tools and resources. Every construct3-chef URI the
   plugin cites is under `docs:///reference/` or is `docs:///index`, so no
   plugin citation moves. Agents may notice behaviour changes:
-  - `validate-recipe` and `apply-recipe` refuse a value that a boolean slot or
-    a `"true"`/`"false"` choice slot cannot hold: an expression, or the string
-    `"true"`/`"false"` in a boolean slot. This covers the CLI and MCP, dry-run
+  - `validate-recipe` and `apply-recipe` refuse an expression in a boolean
+    slot or a `"true"`/`"false"` choice slot, and the string `"true"`/`"false"`
+    in a boolean slot. This covers the CLI and MCP, dry-run
     and apply, and user-defined ops, in function-call arguments, custom-action
     arguments and built-in ACE parameters. A recipe or op that passed before
     can now be refused; the refusal names each slot and the usual
     replacements. Run existing recipes and ops with `--dry-run` (or
     `validate-recipe`) to find them. `c3-implementer`'s cheat-sheet now says so
-    (item 17). The 3.5.0 note that construct3-chef "does not reject an
-    expression there yet" no longer holds.
+    (item 17), and `construct3-guide.md`'s "Keep Boolean Slots Constant" no
+    longer says that construct3-chef does not reject an expression yet; the
+    3.5.0 note saying so no longer holds.
   - A native boolean written into a `"true"`/`"false"` choice, such as the
-    `value` of `set-boolean-eventvar`, is stored as the string, which the C3
-    editor accepts. Before, it was stored as a native boolean.
+    `value` of `set-boolean-eventvar`, is stored as the string. Before, it was
+    stored as a native boolean, which the C3 editor does not accept as an item
+    there.
   - An `id` action or condition given `"params": {}` writes no `parameters`
     key, as the C3 editor does.
   - `sync-project` and `validate-project` report a `project.c3proj` that is

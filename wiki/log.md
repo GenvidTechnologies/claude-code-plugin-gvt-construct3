@@ -19,7 +19,7 @@ the full maintenance schema.
 
 * **Update**: `pin-bump-verification.md` gains the `resources/list` row for
   construct3-chef `3.1.0` (91 → 9, the first bump that removes chef
-  resources) and names `3.1.0` in the chef count anchors (`regP` 37, `reg` 1).
+  resources with no new name for them) and names `3.1.0` in the chef count anchors (`regP` 37, `reg` 1).
   The `reg` row now says its one call starts a line. From the chef 3.1.0 pin
   bump (#214). Session observation, not a `raw/` capture.
 
