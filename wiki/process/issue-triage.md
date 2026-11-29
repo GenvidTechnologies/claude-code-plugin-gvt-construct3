@@ -39,6 +39,10 @@ serves no larger goal. Read the field's options and their "Done when" before
 you choose. Add the issue to the project, set the value before the `triaged`
 stamp, and read the value back.
 
+A pin-bump issue takes `G12 Release and update are one correct command`, also
+when it is one run of the bump and not a change to the bump tooling. Triage
+decided this on 2026-11-29 for #214.
+
 Until 2026-11-25 no issue of this repo was in a project. The triage of that day
 added the 19 open issues. This contract has no recipe for the write yet. That
 run set the value with a GraphQL `updateProjectV2ItemFieldValue` mutation and

@@ -79,9 +79,11 @@ from `npm pack`.
 | chef 2.1.0 / dm 0.11.2 (#162/#163) | Both bodies named only `plugin.json` as the pin site | **Omitted `c3-implementer.md` again** (`:22` for chef, `:63`/`:65` for dm), along with `c3-explorer.md` and `toolchain-config.md` |
 | same | #163: "`docs:///` resource surface: one resource added" | **Two** were added (42 → 44). It missed `docs:///process/documentation-conventions` |
 | same | Neither body mentioned that both servers move `@genvidtech/mcp-utils` `^0.10.0` → `^0.12.0` | That move fails ADR 0007 part 2 for **both** bumps, and owes the ADR 0009 escalation below |
+| chef 3.1.0 (#214) | The body named only `plugin.json` as the pin site | **Omitted `c3-implementer.md` again** (`:22`, a bare `@3.0.0`), along with `c3-explorer.md`, `toolchain-config.md`, `audit-c3-conventions/SKILL.md` and `mcp-check.mjs`: 9 lines at `b3d2c30` |
+| same | It asked to re-run "the `docs/tool-surface-reconciliation.md` step" | That file is retired into this page. The name comes from the upstream release instructions (chef `CLAUDE.md` step 4, dm `wiki/process/releasing.md` step 8), reported on 2026-11-29 as GenvidTechnologies/construct3-chef#416 and GenvidTechnologies/c3-domain-manager#99 |
 
 **`c3-implementer.md` is not an anecdote — it is the predictable failure mode.**
-Six data points across four bumps, including a hand-filed issue, so the omission
+Seven data points across five bumps, including a hand-filed issue, so the omission
 is not an artifact of bot-generated bodies. Find pin sites by grepping the **bare
 version string** (`0.11.0`), not `<package>@<version>`, because `c3-implementer.md`
 writes `@<version>` without the package name. Assume the pin-location list is
@@ -186,9 +188,18 @@ Note chef `1.0.0` moved the registry to `dist/mcp/server.js`, so a bare
 1. **A silent-zero grep looks like absence.** Take registration claims from the
    registry idiom in `dist/` (`reg("…"` / `registerTool("…"`).
 2. **Over-matching reads as a *find*, which is worse.** A packed tarball carries
-   `docs/`, `README.md` and `docs/decisions/` alongside `dist/`, so a bare
-   token-shaped grep over the whole tree returns prose and ADR *filenames* as
-   though they were registered surface. In the #72 check,
+   prose alongside `dist/`, so a bare token-shaped grep over the whole tree
+   returns prose and ADR *filenames* as though they were registered surface.
+   The `files` list in chef's `package.json` (read 2026-11-29) shows what the
+   prose is at each tag:
+
+   | Tag | `files` |
+   |---|---|
+   | `v1.1.0` (the #72 check) | `dist`, `docs`, `CHANGELOG.md`, `LICENSE`, `README.md` |
+   | `v3.0.0` | `dist`, `wiki`, `raw`, `CHANGELOG.md`, `LICENSE`, `README.md` |
+   | `v3.1.0` | `dist`, `wiki/index.md`, `wiki/reference`, `CHANGELOG.md`, `LICENSE`, `README.md` |
+
+   In the #72 check,
    `grep -roh "extract-[a-z-]*"` over chef `1.1.0` returned `extract-path`
    beside the real `extract-template` — and `extract-path` is only a fragment of
    an ADR filename. **A miss looks like absence and gets doubted; a spurious hit
