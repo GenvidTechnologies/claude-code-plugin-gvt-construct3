@@ -43,6 +43,12 @@ A pin-bump issue takes `G12 Release and update are one correct command`, also
 when it is one run of the bump and not a change to the bump tooling. Triage
 decided this on 2026-11-29 for #214.
 
+A change to the pin-bump tooling (`scripts/pin-bump-check.mjs`,
+`scripts/mcp-surface.mjs`) takes G12 as well, also when it came from the
+refactoring audit of 2026-11-25 (#209). `G22 gvt-construct3's skills, scripts
+and docs are tested and current` takes the audit issues that change the scripts
+as a group, such as #200. Triage decided this on 2026-11-29 for #218.
+
 Until 2026-11-25 no issue of this repo was in a project. The triage of that day
 added the 19 open issues. This contract has no recipe for the write yet. That
 run set the value with a GraphQL `updateProjectV2ItemFieldValue` mutation and

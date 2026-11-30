@@ -17,6 +17,12 @@ the full maintenance schema.
 
 ## 2026-11-29
 
+* **Update**: `process/issue-triage.md` § Project says a change to the pin-bump
+  tooling (`scripts/pin-bump-check.mjs`, `scripts/mcp-surface.mjs`) takes the
+  G12 road block, also when the refactoring audit of 2026-11-25 filed it (#209),
+  and that G22 takes the audit issues that change the scripts as a group (#200).
+  From the triage of #218. Session observation, not a `raw/` capture.
+
 * **Update**: `pin-bump-verification.md` § *Behaviour changes can falsify the
   `c3-implementer` cheat-sheet* gains two rules. Grep `plugin/` and `README.md`
   for each upstream issue that the release's CHANGELOG entries name, and correct
