@@ -30,6 +30,17 @@ the full maintenance schema.
   The `reg` row now says its one call starts a line. From the chef 3.1.0 pin
   bump (#214). Session observation, not a `raw/` capture.
 
+* **Update**: `pin-bump-verification.md` § *What the issue bodies have actually
+  got wrong* gains two rows for the chef 3.1.0 request (#214): it named only
+  `plugin.json` as the pin site, and it named the retired
+  `docs/tool-surface-reconciliation.md`, a name copied from the upstream release
+  instructions. The `c3-implementer.md` count is now seven data points across
+  five bumps. § *Mechanics* replaces the present-tense tarball sentence with
+  chef's `files` list at `v1.1.0`, `v3.0.0` and `v3.1.0`.
+  `process/issue-triage.md` § Project says a pin-bump issue takes the G12 road
+  block. From the retro on the triage of #214. Session observation, not a
+  `raw/` capture.
+
 ## 2026-11-25
 
 * **Update**: `process/issue-triage.md`. Three Mutation recipes are re-synced
