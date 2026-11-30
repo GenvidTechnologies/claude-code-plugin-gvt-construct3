@@ -17,6 +17,19 @@ the full maintenance schema.
 
 ## 2026-11-29
 
+* **Update**: `pin-bump-verification.md` § *Behaviour changes can falsify the
+  `c3-implementer` cheat-sheet* gains two rules. Grep `plugin/` and `README.md`
+  for each upstream issue that the release's CHANGELOG entries name, and correct
+  any "not yet" text the release makes false. When a release adds a check, read
+  the checker and name the inputs it cannot classify. From the retro on #214.
+  Session observation, not a `raw/` capture.
+
+* **Update**: `pin-bump-verification.md` gains the `resources/list` row for
+  construct3-chef `3.1.0` (91 → 9, the first bump that removes chef
+  resources with no new name for them) and names `3.1.0` in the chef count anchors (`regP` 37, `reg` 1).
+  The `reg` row now says its one call starts a line. From the chef 3.1.0 pin
+  bump (#214). Session observation, not a `raw/` capture.
+
 * **Update**: `pin-bump-verification.md` § *What the issue bodies have actually
   got wrong* gains two rows for the chef 3.1.0 request (#214): it named only
   `plugin.json` as the pin site, and it named the retired

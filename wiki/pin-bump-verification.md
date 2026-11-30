@@ -134,6 +134,38 @@ did not touch gotcha 3, which kept saying `true` → `"true"` until #189. During
 time the agent told implementers that `call` stringifies booleans, which contradicted
 the `docs/c3` rule to write a native `true`/`false` in a boolean slot.
 
+**Grep for each upstream issue the entries name, not only the cheat-sheet.** Shipped
+text that waits on an upstream fix names the upstream issue, and the release that
+fixes it makes that text false. For each issue number in the CHANGELOG entries
+between the two tags, run:
+
+```bash
+grep -rn -E 'construct3-chef(#|/issues/)371([^0-9]|$)' plugin README.md --exclude-dir=node_modules
+```
+
+The pattern matches both the `owner/repo#N` form and an issue URL, and it does not
+match a longer number such as `3710`.
+
+Correct every hit outside `plugin/CHANGELOG.md` that says the fix has not happened:
+"does not … yet", "tracks", "until". Past CHANGELOG entries are history and stay.
+At #214, chef 3.1.0 fixed construct3-chef#371, and `construct3-guide.md` § "Keep
+Boolean Slots Constant" still said "construct3-chef does not reject one yet". The
+cheat-sheet check did not see it, because the sentence is in `docs/c3`, not in the
+agent. The code-reviewer found it.
+
+**When a release adds a check, say what it cannot see.** An upstream CHANGELOG
+states what a new refusal covers, and agent text copied from it tends to say that
+every bad value is refused. Read the checker in the installed `dist/` and name the
+inputs it does not classify, because a bad value in one of them is still accepted.
+At #214, the first draft of cheat-sheet item 17 said that anything but a native
+boolean is refused in a boolean slot. Chef 3.1.0's `dist/c3/booleanSlots.js`
+classifies a function or custom-action argument only when a sheet defines the callee
+and its definitions agree on that parameter's type, and a built-in ACE parameter only
+when chef's table has an entry for it. The
+upstream CHANGELOG names other limits (addon ACE parameters, and call sites that a
+recipe turns boolean without writing them), but not these. The code-reviewer found
+the gap, and item 17 now lists them.
+
 ### The `minVersion` row: grep the key, not the word
 
 A plain pin bump leaves every skill's `minVersion` floor alone, so bump plans
@@ -609,6 +641,7 @@ Measured this way on 2026-09-01, before rewriting any reference:
 | `@genvidtech/c3-domain-manager@0.12.0` | **44** — recorded in PR #178 (#170), merged 2026-11-02; unchanged from 0.11.2. Tools 15 → 15 with identical names, templates 1 → 1. Row added at #183/#184 from the figures recorded in PR #178 |
 | `@genvidtech/construct3-chef@3.0.0` | **91** — probed 2026-11-05 (#184); purely additive, the 7 new entries are `docs:///decisions/0064-…` through `0070-…`; nothing repathed or removed. Tools 38 → 38 with identical names, templates 1 → 1 |
 | `@genvidtech/c3-domain-manager@0.13.0` | **45** — probed 2026-11-05 (#183); purely additive, the one new entry is `docs:///decisions/0032-link-safe-walks`; nothing repathed or removed. Tools 15 → 15 with identical names, templates 1 → 1 |
+| `@genvidtech/construct3-chef@3.1.0` | **9** — probed 2026-11-29 (#214); the first bump that **removes** chef resources outright, with no new name for them (at `1.2.0` every name moved, see "A resource repath reaches past the tool lists too" above). The package ships only its external docs (construct3-chef#387): 83 entries are gone, every `docs:///decisions/*` (`0001`–`0070` and `index`), `docs:///process/*` (5), `docs:///architecture/*` (4), `docs:///log`, `docs:///wiki-schema` and `docs:///local-verification-practice`. The one new entry is `docs:///reference/mcp`. What stays: `docs:///index`, `docs:///readme` and the six other `docs:///reference/*` pages. No plugin citation moved, because every chef URI the plugin cites is among them. The 3.0.0 arm, re-probed in the same run, still returned 91. Tools 38 → 38 with identical names, templates 1 → 1 |
 
 Both 2026-09-01 figures matched the counts the bump issues claimed, which is worth
 noting in the other direction: **the probe is cheap enough that confirming a correct
@@ -668,9 +701,9 @@ in `plugin/.claude-plugin/plugin.json`'s `mcpServers`.
 
 | Server | Idiom | Location | Count |
 |---|---|---|---|
-| construct3-chef | `regP("…")` (project-scoped) | `dist/mcp/server.js` | **37** at `3.0.0`, `2.2.0`, `2.1.0` and `2.0.0` — includes `list-ops`, moved in from `opsRegistry.js` at `2.0.0` |
-| construct3-chef | `reg("…")` (unscoped) | `dist/mcp/server.js` | **1** at `3.0.0`, `2.2.0`, `2.1.0` and `2.0.0` — `list-projects` only |
-| construct3-chef | total | — | **38** at `3.0.0` — identical name set to `2.2.0` (#184); **38** at `2.2.0` — identical name set to `2.1.0` (#171); **38** at `2.1.0` — identical name set to `2.0.0` (#162); **38** at `2.0.0` — was **37** at `1.2.0` (`reg()` **36** + `list-ops` **1**), **35**, **31** |
+| construct3-chef | `regP("…")` (project-scoped) | `dist/mcp/server.js` | **37** at `3.1.0`, `3.0.0`, `2.2.0`, `2.1.0` and `2.0.0` — includes `list-ops`, moved in from `opsRegistry.js` at `2.0.0` |
+| construct3-chef | `reg("…")` (unscoped) | `dist/mcp/server.js` | **1** at `3.1.0`, `3.0.0`, `2.2.0`, `2.1.0` and `2.0.0` — `list-projects` only. It starts its line, so a pattern that needs a character before `reg(` counts 0 |
+| construct3-chef | total | — | **38** at `3.1.0` — identical name set to `3.0.0` (#214); **38** at `3.0.0` — identical name set to `2.2.0` (#184); **38** at `2.2.0` — identical name set to `2.1.0` (#171); **38** at `2.1.0` — identical name set to `2.0.0` (#162); **38** at `2.0.0` — was **37** at `1.2.0` (`reg()` **36** + `list-ops` **1**), **35**, **31** |
 | c3-domain-manager | `registerProjectTool` + one direct `registerTool` | `dist/mcp/server.js` | **15** at `0.13.0` (14 + 1) — identical name set to `0.12.0`, `dist/mcp/server.js` byte-identical (#183); **15** at `0.12.0` (14 + 1) — identical name set to `0.11.2`, `dist/mcp/server.js` byte-identical (#170); **15** at `0.11.2` — identical name set to `0.11.1` (#163); **15** at `0.11.1` — identical name set to `0.11.0` (#147); **15** at `0.11.0` — identical name set to `0.10.1` (`regenerate` gained a parameter, not a tool); was **14** at `0.7.0` → `0.9.0`, **13** before |
 
 > **dm changed its registration idiom at `0.10.0` — a bare `registerTool(` grep now

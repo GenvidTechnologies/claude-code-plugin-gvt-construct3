@@ -8,6 +8,53 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **The bundled `construct3-chef` pin moves `@3.0.0` → `@3.1.0`.** The same 38
+  tool names register at both versions, so `c3-explorer`'s allow-list needs no
+  change. The package now ships and serves only its external documentation: a
+  live `resources/list` goes 91 → 9. The `docs:///decisions/*`,
+  `docs:///process/*` and `docs:///architecture/*` tiers are removed, along
+  with `docs:///log`, `docs:///wiki-schema` and
+  `docs:///local-verification-practice`. `docs:///index`, `docs:///readme` and
+  `docs:///reference/*` stay, and `docs:///reference/mcp` is new: a reference
+  page for the MCP server's tools, response shape, `txId` concurrency, project
+  selection, user-defined op tools and resources. Every construct3-chef URI the
+  plugin cites is under `docs:///reference/` or is `docs:///index`, so no
+  plugin citation moves. Agents may notice behaviour changes:
+  - `validate-recipe` and `apply-recipe` refuse an expression in a boolean
+    slot or a `"true"`/`"false"` choice slot, and the string `"true"`/`"false"`
+    in a boolean slot. This covers the CLI and MCP, dry-run
+    and apply, and user-defined ops, in function-call arguments, custom-action
+    arguments and built-in ACE parameters. A recipe or op that passed before
+    can now be refused; the refusal names each slot and the usual
+    replacements. Run existing recipes and ops with `--dry-run` (or
+    `validate-recipe`) to find them. `c3-implementer`'s cheat-sheet now says so
+    (item 17), and `construct3-guide.md`'s "Keep Boolean Slots Constant" no
+    longer says that construct3-chef does not reject an expression yet; the
+    3.5.0 note saying so no longer holds.
+  - A native boolean written into a `"true"`/`"false"` choice, such as the
+    `value` of `set-boolean-eventvar`, is stored as the string. Before, it was
+    stored as a native boolean, which the C3 editor does not accept as an item
+    there.
+  - An `id` action or condition given `"params": {}` writes no `parameters`
+    key, as the C3 editor does.
+  - `sync-project` and `validate-project` report a `project.c3proj` that is
+    valid JSON but fails shape validation with c3source's own explanation and
+    the manifest path, not as `Could not parse … as JSON`.
+
+  Known limitations upstream: addon ACE parameters are not checked
+  (construct3-chef#394), nor are call sites that a recipe turns boolean
+  without writing them (construct3-chef#396); native booleans already on disk
+  in a `"true"`/`"false"` choice are not repaired (construct3-chef#395); and
+  `patch-action-param` with an empty `params` still writes an empty
+  `parameters` key (construct3-chef#403).
+
+  The `minVersion` floor holds at `1.2.0`, so no consumer is pushed onto a new
+  floor, but some recipes that used to be accepted are now refused. ADR 0007
+  part 2 passes: the `@genvidtech/mcp-utils` range stays `^0.14.0`. Its first
+  launch after the update can hit the `CONNECT_TIMEOUT` described under 3.5.0
+  Added; run `/mcp` to reconnect. (#214)
+
 ## [3.5.0] - 2026-11-06
 
 ### Added
