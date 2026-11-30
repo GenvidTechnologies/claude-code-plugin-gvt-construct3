@@ -132,6 +132,38 @@ did not touch gotcha 3, which kept saying `true` → `"true"` until #189. During
 time the agent told implementers that `call` stringifies booleans, which contradicted
 the `docs/c3` rule to write a native `true`/`false` in a boolean slot.
 
+**Grep for each upstream issue the entries name, not only the cheat-sheet.** Shipped
+text that waits on an upstream fix names the upstream issue, and the release that
+fixes it makes that text false. For each issue number in the CHANGELOG entries
+between the two tags, run:
+
+```bash
+grep -rn -E 'construct3-chef(#|/issues/)371([^0-9]|$)' plugin README.md --exclude-dir=node_modules
+```
+
+The pattern matches both the `owner/repo#N` form and an issue URL, and it does not
+match a longer number such as `3710`.
+
+Correct every hit outside `plugin/CHANGELOG.md` that says the fix has not happened:
+"does not … yet", "tracks", "until". Past CHANGELOG entries are history and stay.
+At #214, chef 3.1.0 fixed construct3-chef#371, and `construct3-guide.md` § "Keep
+Boolean Slots Constant" still said "construct3-chef does not reject one yet". The
+cheat-sheet check did not see it, because the sentence is in `docs/c3`, not in the
+agent. The code-reviewer found it.
+
+**When a release adds a check, say what it cannot see.** An upstream CHANGELOG
+states what a new refusal covers, and agent text copied from it tends to say that
+every bad value is refused. Read the checker in the installed `dist/` and name the
+inputs it does not classify, because a bad value in one of them is still accepted.
+At #214, the first draft of cheat-sheet item 17 said that anything but a native
+boolean is refused in a boolean slot. Chef 3.1.0's `dist/c3/booleanSlots.js`
+classifies a function or custom-action argument only when a sheet defines the callee
+and its definitions agree on that parameter's type, and a built-in ACE parameter only
+when chef's table has an entry for it. The
+upstream CHANGELOG names other limits (addon ACE parameters, and call sites that a
+recipe turns boolean without writing them), but not these. The code-reviewer found
+the gap, and item 17 now lists them.
+
 ### The `minVersion` row: grep the key, not the word
 
 A plain pin bump leaves every skill's `minVersion` floor alone, so bump plans
