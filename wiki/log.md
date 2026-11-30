@@ -15,6 +15,14 @@ before. If a past entry itself needs correcting, add a new entry that says
 so; never edit or remove the old one in place. See `wiki/wiki-schema.md` for
 the full maintenance schema.
 
+## 2026-11-29
+
+* **Update**: `pin-bump-verification.md` gains the `resources/list` row for
+  construct3-chef `3.1.0` (91 → 9, the first bump that removes chef
+  resources with no new name for them) and names `3.1.0` in the chef count anchors (`regP` 37, `reg` 1).
+  The `reg` row now says its one call starts a line. From the chef 3.1.0 pin
+  bump (#214). Session observation, not a `raw/` capture.
+
 ## 2026-11-25
 
 * **Update**: `process/issue-triage.md`. Three Mutation recipes are re-synced

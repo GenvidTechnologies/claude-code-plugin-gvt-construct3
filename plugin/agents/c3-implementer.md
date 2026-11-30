@@ -19,7 +19,7 @@ Read these as needed at runtime:
 
 ## MCP Tools
 
-These are the construct3-chef tools at the pinned `@3.0.0`. (Unlike `c3-explorer`,
+These are the construct3-chef tools at the pinned `@3.1.0`. (Unlike `c3-explorer`,
 this agent has no `tools:` allow-list — it can call anything, so this list is for
 accuracy, not capability gating.)
 
@@ -135,6 +135,7 @@ High-frequency rules for authoring recipes. The full numbered list with details 
 14. **Never hand-pick SIDs** — mint them with the `generate-sids` tool, which seeds from the project's SID registry. Hand-picked values over `Number.MAX_SAFE_INTEGER` lose precision and C3 rejects the layout. An instance has exactly **one** `sid`; `sceneGraphData` references relatives by `uid`, not SID, so do not propagate a SID change into it.
 15. **`template-name` on `Create object` must be a non-empty quoted name** (e.g. `"\"MyTemplate\""`). Empty values make C3 pick an arbitrary instance — non-deterministic (this is the recipe-param half; the runtime crash it causes is a *platform* gotcha, below).
 16. **Duplicate SID in a target file blocks `apply-recipe`** — chef cannot index that file's SIDs, so the apply fails. `validate-recipe` does NOT catch it. Fix as a prep commit — reassign one occurrence to a fresh 15-digit SID minted with `generate-sids`, regenerate.
+17. **`validate-recipe` and `apply-recipe` refuse a value a boolean slot cannot hold** (since construct3-chef 3.1.0, recipes and user-defined ops alike), in the slots chef can classify. In a boolean function argument, custom-action argument or built-in ACE parameter, anything but a native `true`/`false` is refused, the strings `"true"`/`"false"` and `0` included — and a `0` in a `call` argument (item 3) becomes `"0"` first, so it is refused too. In a `"true"`/`"false"` choice such as the `value` of `set-boolean-eventvar`, an expression is refused. Still write the item string there: chef also stores a native boolean as the string, but treat that as a safety net. The refusal names each slot. Not checked, so the platform gotcha below still applies: addon ACE parameters; call sites the recipe turns boolean without writing them; a function or custom action that no sheet defines, or whose definitions disagree on that parameter's type; and a built-in ACE parameter chef has no table entry for.
 
 ## C3 platform gotchas (canonical: `${CLAUDE_PLUGIN_ROOT}/docs/c3/construct3-guide.md`)
 
