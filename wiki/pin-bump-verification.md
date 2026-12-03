@@ -49,12 +49,31 @@ git show "$(git tag -l 'v*' | sort -V | tail -1)":plugin/.claude-plugin/plugin.j
 ```
 
 Pass both versions of each server explicitly. Phase 2's tool-name search,
-`(registerTool|reg)\(`, misses both current idioms and finds about one tool per server.
-Search for the union of idioms described under [The count
-anchors](#the-count-anchors) instead. A clean run (empty
-name-set diff, every `mcp__` reference in `plugin/agents/` resolving, only history left
-in the old-version sweep) produces **no commit**. Done this way on 2026-10-20 at
-`2aa0186` for #162/#163: chef 38 → 38 and dm 15 → 15, with nothing to change.
+`(registerTool|reg)\(`, misses both current idioms and finds about one tool per server
+(gvt-dev#725). Run the two kept scripts instead, for each bumped server, with the
+old pin from the tag and the new pin from `plugin.json`:
+
+```bash
+node scripts/mcp-surface.mjs @genvidtech/<server>@<old> @genvidtech/<server>@<new>
+node scripts/pin-bump-check.mjs @genvidtech/<server>@<old> @genvidtech/<server>@<new>
+```
+
+`mcp-surface.mjs` lists the tool names and resources that the running server
+registers, so it does not depend on a registration idiom. `pin-bump-check.mjs` checks
+ADR 0007 part 2 and lists every line under `plugin/` that still names the old
+version. Read its `overall:` line. A clean run (no tool-name change, every `mcp__`
+reference in `plugin/agents/` resolving, only history left in the old-version sweep)
+produces **no commit**.
+
+- 2026-10-20 at `2aa0186`, #162/#163, done by hand with the union of idioms described
+  under [The count anchors](#the-count-anchors): chef 38 → 38 and dm 15 → 15, with
+  nothing to change.
+- 2026-12-03, before the v3.6.0 tag, done with the two scripts on chef `3.0.0` →
+  `3.1.0` (dm unchanged at `0.13.0`): `tools: (no change)` at 38, resources 91 → 9 as
+  the #214 bump recorded, `pin-bump-check.mjs` `overall: OK`. The 26 distinct
+  `mcp__construct3-chef__` names in `plugin/agents/` all resolve against the 3.1.0
+  tool list. The old-version sweep listed 8 lines, all history: 7 in
+  `plugin/CHANGELOG.md` and one comment in `audit.mjs`. Nothing to change.
 
 ## The core rule
 
