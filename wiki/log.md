@@ -15,6 +15,15 @@ before. If a past entry itself needs correcting, add a new entry that says
 so; never edit or remove the old one in place. See `wiki/wiki-schema.md` for
 the full maintenance schema.
 
+## 2026-12-03
+
+* **Update**: `pin-bump-verification.md` § *Running it after the bump has merged*
+  names the two kept scripts, `scripts/mcp-surface.mjs` and
+  `scripts/pin-bump-check.mjs`, as the pre-tag run, in place of a hand search for
+  the registration idioms. It records the run before the v3.6.0 tag (chef `3.0.0` →
+  `3.1.0`, nothing to change) beside the 2026-10-20 one. From the retro on the
+  v3.6.0 release. Session observation, not a `raw/` capture.
+
 ## 2026-11-29
 
 * **Update**: `process/issue-triage.md` § Project says a change to the pin-bump
